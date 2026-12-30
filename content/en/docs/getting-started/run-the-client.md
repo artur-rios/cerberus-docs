@@ -8,7 +8,7 @@ description = 'Build and run Cerberus UI on the web, Windows, Linux or Android, 
 ## Prerequisites
 
 - The **Flutter SDK**, stable channel. CI, the Dockerfile and the Windows release workflow pin
-  Flutter **3.47.4**; `pubspec.yaml` requires Dart `^3.13.2`.
+  Flutter **3.50.4**; `pubspec.yaml` requires Dart `^3.13.2`.
 - The toolchain for the platform you build:
   - **Linux:** `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev`.
   - **Windows:** Visual Studio with the desktop C++ workload.
@@ -68,8 +68,8 @@ docker run --rm -p 8080:8080 cerberus-ui
 
 ```mermaid
 flowchart LR
-    subgraph build["Build stage — debian:13.7-slim (non-root)"]
-        F["Flutter 3.47.4<br/>(checksum-verified)"] --> W["flutter build web --release<br/>--no-web-resources-cdn"]
+    subgraph build["Build stage — debian:13.8-slim (non-root)"]
+        F["Flutter 3.50.4<br/>(checksum-verified)"] --> W["flutter build web --release<br/>--no-web-resources-cdn"]
         W --> C["tool/check_web_bundle.sh"]
         C --> R["remove flutter_service_worker.js"]
     end
