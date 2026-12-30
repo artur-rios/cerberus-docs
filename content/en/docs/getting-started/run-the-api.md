@@ -7,7 +7,7 @@ description = 'Build, configure, migrate and start the Cerberus API, from source
 
 ## Prerequisites
 
-- The **.NET 10 SDK** — `global.json` asks for `10.0.100` with `rollForward: latestFeature`.
+- The **.NET 10 SDK** — `global.json` asks for `10.0.405` with `rollForward: latestFeature`.
 - **PostgreSQL** — the only supported database.
 - A **Heimdall** instance: its base URL, the GUID of the scope Cerberus uses, a narrow scope-owner
   service credential, and the issuer, audiences and signing secret of the tokens it issues.
@@ -99,8 +99,8 @@ docker build -t cerberus-api .
 docker run --rm -p 8080:8080 --env-file cerberus.env cerberus-api
 ```
 
-The image is a multi-stage build — `mcr.microsoft.com/dotnet/sdk:10.0.402` to publish, then
-`mcr.microsoft.com/dotnet/aspnet:10.0.13` to run, both pinned by digest. It listens on port
+The image is a multi-stage build — `mcr.microsoft.com/dotnet/sdk:10.0.405` to publish, then
+`mcr.microsoft.com/dotnet/aspnet:10.0.16` to run, both pinned by digest. It listens on port
 **8080** (`ASPNETCORE_HTTP_PORTS=8080`) as the unprivileged `app` user.
 
 ## Run the tests
